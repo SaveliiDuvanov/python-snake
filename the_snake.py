@@ -5,7 +5,7 @@ import sys
 
 import pygame
 
-# Переименованные константы под требования тестов
+pygame.init()
 SCREEN_WIDTH = 640
 SCREEN_HEIGHT = 480
 GRID_SIZE = 20
@@ -17,17 +17,22 @@ BOARD_BACKGROUND_COLOR = (0, 0, 0)
 GREEN = (0, 255, 0)
 RED = (255, 0, 0)
 
-# Константы направлений
 UP = (0, -1)
 DOWN = (0, 1)
 LEFT = (-1, 0)
 RIGHT = (1, 0)
 
+# Глобальные переменные (вынесены из main)
+screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+pygame.display.set_caption('Змейка')
+clock = pygame.time.Clock()
+
 
 class GameObject:
     """Базовый класс для игровых объектов."""
 
-    def __init__(self, position, body_color):
+    # Добавлены значения по умолчанию
+    def __init__(self, position=(0, 0), body_color=(0, 0, 0)):
         """Инициализирует позицию и цвет объекта."""
         self.position = position
         self.body_color = body_color
@@ -128,11 +133,6 @@ def handle_keys(snake):
 
 def main():
     """Основной игровой цикл."""
-    pygame.init()
-    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-    pygame.display.set_caption('Змейка')
-    clock = pygame.time.Clock()
-
     snake = Snake()
     apple = Apple()
 
