@@ -1,6 +1,9 @@
-import pygame
+"""Модуль игры «Змейка»."""
+
 import random
 import sys
+
+import pygame
 
 CELL_SIZE = 20
 GRID_WIDTH = 32
@@ -15,31 +18,43 @@ RED = (255, 0, 0)
 
 
 class GameObject:
+    """Базовый класс для игровых объектов."""
+
     def __init__(self, position, body_color):
+        """Инициализирует позицию и цвет объекта."""
         self.position = position
         self.body_color = body_color
 
     def draw(self, surface):
+        """Отрисовывает объект на поверхности."""
         pass
 
 
 class Apple(GameObject):
+    """Класс яблока."""
+
     def __init__(self):
+        """Инициализирует яблоко и задает случайную позицию."""
         super().__init__((0, 0), RED)
         self.randomize_position()
 
     def randomize_position(self):
+        """Устанавливает случайное положение яблока."""
         x = random.randint(0, GRID_WIDTH - 1) * CELL_SIZE
         y = random.randint(0, GRID_HEIGHT - 1) * CELL_SIZE
         self.position = (x, y)
 
     def draw(self, surface):
+        """Отрисовывает яблоко."""
         rect = pygame.Rect(self.position, (CELL_SIZE, CELL_SIZE))
         pygame.draw.rect(surface, self.body_color, rect)
 
 
 class Snake(GameObject):
+    """Класс змейки."""
+
     def __init__(self):
+        """Инициализирует начальное состояние змейки."""
         start_x = (GRID_WIDTH // 2) * CELL_SIZE
         start_y = (GRID_HEIGHT // 2) * CELL_SIZE
         super().__init__((start_x, start_y), GREEN)
@@ -49,12 +64,15 @@ class Snake(GameObject):
         self.next_direction = None
 
     def update_direction(self):
+        """Обновляет направление движения змейки."""
         if self.next_direction:
-            if (self.direction[0] * -1, self.direction[1] * -1) != self.next_direction:
+            opposite = (self.direction[0] * -1, self.direction[1] * -1)
+            if opposite != self.next_direction:
                 self.direction = self.next_direction
             self.next_direction = None
 
     def move(self):
+        """Обновляет позицию змейки."""
         head_x, head_y = self.positions[0]
         dx, dy = self.direction
         new_head_x = (head_x + dx * CELL_SIZE) % WIDTH
@@ -65,14 +83,17 @@ class Snake(GameObject):
             self.positions.pop()
 
     def draw(self, surface):
+        """Отрисовывает змейку."""
         for position in self.positions:
             rect = pygame.Rect(position, (CELL_SIZE, CELL_SIZE))
             pygame.draw.rect(surface, self.body_color, rect)
 
     def get_head_position(self):
+        """Возвращает позицию головы змейки."""
         return self.positions[0]
 
     def reset(self):
+        """Сбрасывает змейку в начальное состояние."""
         self.length = 1
         start_x = (GRID_WIDTH // 2) * CELL_SIZE
         start_y = (GRID_HEIGHT // 2) * CELL_SIZE
@@ -82,6 +103,7 @@ class Snake(GameObject):
 
 
 def handle_keys(snake):
+    """Обрабатывает нажатия клавиш."""
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
@@ -98,6 +120,7 @@ def handle_keys(snake):
 
 
 def main():
+    """Основной игровой цикл."""
     pygame.init()
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
     pygame.display.set_caption('Змейка')
